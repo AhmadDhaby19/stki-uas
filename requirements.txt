@@ -1,0 +1,8 @@
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+numpy==2.4.6
+psutil==7.2.2
+PySastrawi==1.2.1
+pytest==9.2.0

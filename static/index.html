@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two-Stage Retrieval · Pencarian Berita Finansial Indonesia</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/ui.css?v=8" />
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap site-head-in">
+      <a class="wordmark" href="/">Two-Stage Retrieval</a>
+      <nav class="nav" aria-label="Halaman">
+        <a href="/" aria-current="page">Pencarian</a>
+        <a href="/qrels">Nilai relevansi</a>
+        <a href="/benchmark">Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-h">
+      <h1 id="hero-h">Cari berita finansial</h1>
+      <p class="sub">
+        BM25 menyaring kandidat lebih dulu, bi-encoder multilingual menyusun ulang Top-K.
+        Dua peringkat tampil berdampingan supaya selisih urutannya terlihat.
+      </p>
+
+      <form class="hero-search" id="search-form" role="search">
+        <label class="sr-only" for="q">Kueri pencarian</label>
+        <input
+          id="q"
+          type="text"
+          placeholder="Ketik kata kunci, lalu tekan Enter"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn accent" type="submit" id="btn">Cari</button>
+      </form>
+
+      <p class="hero-meta">
+        <b id="corpus-count">3.000</b> dokumen · <span id="tick-queries">-</span>
+      </p>
+      <div class="chips" id="examples" aria-label="Contoh kueri"></div>
+    </section>
+
+    <div class="options-bar">
+      <button
+        class="options-toggle"
+        type="button"
+        id="opts-btn"
+        aria-expanded="false"
+        aria-controls="search-options"
+      >Opsi pencarian</button>
+      <p class="options-summary" id="opts-summary">Dua tahap · 50 kandidat · 10 hasil</p>
+    </div>
+
+    <section class="toolbar" id="search-options" aria-labelledby="toolbar-h" hidden>
+      <h2 class="sr-only" id="toolbar-h">Parameter pencarian</h2>
+
+      <div class="toolbar-top">
+        <div class="modes" role="group" aria-label="Mode pencarian">
+          <button class="mode" type="button" data-mode="twostage" aria-pressed="true">Dua tahap</button>
+          <button class="mode" type="button" data-mode="bm25" aria-pressed="false">BM25 saja</button>
+          <button class="mode" type="button" data-mode="semantic" aria-pressed="false">Dense penuh</button>
+        </div>
+        <label class="check" for="stem"><input id="stem" type="checkbox" /> Stemming Sastrawi</label>
+      </div>
+
+      <div class="params">
+        <div class="field">
+          <label class="lab" for="k"><span>Kandidat rerank K</span><span class="val" id="k-val">50</span></label>
+          <input id="k" type="range" min="5" max="100" step="5" value="50" aria-describedby="k-help" />
+          <p class="help" id="k-help">Dokumen teratas dari BM25 yang masuk tahap rerank.</p>
+        </div>
+        <div class="field">
+          <label class="lab" for="n"><span>Jumlah hasil</span><span class="val" id="n-val">10</span></label>
+          <input id="n" type="range" min="5" max="50" step="5" value="10" aria-describedby="n-help" />
+          <p class="help" id="n-help">Baris yang ditampilkan setelah reranking.</p>
+        </div>
+        <div class="field">
+          <label class="lab" for="a"><span>Bobot semantik α</span><span class="val" id="a-val">0.5</span></label>
+          <input id="a" type="range" min="0" max="1" step="0.1" value="0.5" aria-describedby="a-help" />
+          <p class="help" id="a-help">0 berarti murni BM25, 1 berarti murni cosine.</p>
+        </div>
+      </div>
+    </section>
+
+    <dl class="tape" id="telemetry" aria-label="Telemetri pencarian" hidden>
+      <div><dt>Total</dt><dd><span id="t-total">-</span> <small>ms</small></dd></div>
+      <div><dt>BM25</dt><dd><span id="t-s1">-</span> <small>ms</small></dd></div>
+      <div><dt>Rerank</dt><dd><span id="t-s2">-</span> <small>ms</small></dd></div>
+      <div><dt>Kandidat</dt><dd id="t-cand">-</dd></div>
+      <div><dt>RAM proses</dt><dd><span id="t-rss">-</span> <small>MB</small></dd></div>
+      <div id="t-hist-cell" hidden><dt>Latensi terakhir</dt><dd><span class="spark" id="t-history" role="img" aria-label="Grafik latensi pencarian terakhir"></span></dd></div>
+    </dl>
+    <p class="help" id="rss-note" hidden>
+      RAM diukur dari seluruh proses server, didominasi bobot model. Indeks BM25 sendiri sekitar 30 MB.
+    </p>
+
+    <section class="results" id="results" aria-label="Hasil pencarian" hidden>
+      <section id="base-col" aria-labelledby="base-h">
+        <div class="edition-head">
+          <h2 id="base-h">Peringkat BM25</h2>
+          <span class="count" id="base-count"></span>
+        </div>
+        <div id="col-bm25"></div>
+      </section>
+      <section aria-labelledby="rerank-h">
+        <div class="edition-head">
+          <h2 id="rerank-h">Peringkat dua tahap</h2>
+          <span class="count" id="rerank-count"></span>
+        </div>
+        <div id="col-two"></div>
+      </section>
+    </section>
+
+    <div class="state" id="state" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>
+        BM25 (rank-bm25) + paraphrase-multilingual-MiniLM-L12-v2 di CPU, tanpa vector database.
+        Evaluasi batch ada di halaman <a href="/benchmark">benchmark</a>, qrels manusia di halaman
+        <a href="/qrels">nilai relevansi</a>.
+      </p>
+    </div>
+  </footer>
+
+  <dialog class="doc-dialog" id="doc-dialog" aria-labelledby="doc-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="doc-title"></h2>
+        <p class="meta" id="doc-meta"></p>
+      </div>
+      <button class="btn ghost" type="button" id="doc-close">Tutup</button>
+    </div>
+    <div class="dialog-body">
+      <p class="text" id="doc-text"></p>
+      <h3>Skor per tahap</h3>
+      <dl class="score-list" id="doc-scores"></dl>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{"id": "Q01", "query": "sistem temu kembali informasi untuk dokumen teks", "topic": "Information Retrieval"}
+{"id": "Q02", "query": "indeks terbalik pada pencarian dokumen", "topic": "Information Retrieval"}
+{"id": "Q03", "query": "ekspansi kueri dengan relevance feedback", "topic": "Information Retrieval"}
+{"id": "Q04", "query": "crawler web membangun koleksi dokumen", "topic": "Information Retrieval"}
+{"id": "Q05", "query": "stemming bahasa Indonesia algoritma Nazief-Adriani", "topic": "Text Preprocessing"}
+{"id": "Q06", "query": "tokenisasi dan stopword removal", "topic": "Text Preprocessing"}
+{"id": "Q07", "query": "normalisasi kata berimbuhan ke bentuk dasar", "topic": "Text Preprocessing"}
+{"id": "Q08", "query": "bobot TF-IDF pada model ruang vektor", "topic": "Vector Space Model"}
+{"id": "Q09", "query": "cosine similarity antara dokumen dan kueri", "topic": "Vector Space Model"}
+{"id": "Q10", "query": "normalisasi panjang dokumen pivoted", "topic": "Vector Space Model"}
+{"id": "Q11", "query": "parameter k1 dan b pada Okapi BM25", "topic": "BM25"}
+{"id": "Q12", "query": "idf pada BM25 untuk term langka", "topic": "BM25"}
+{"id": "Q13", "query": "BM25 sebagai baseline pencarian leksikal", "topic": "BM25"}
+{"id": "Q14", "query": "dense passage retrieval dengan embedding semantik", "topic": "Semantic Retrieval"}
+{"id": "Q15", "query": "dual-encoder untuk pencarian semantik", "topic": "Semantic Retrieval"}
+{"id": "Q16", "query": "vector database FAISS untuk embedding dokumen", "topic": "Semantic Retrieval"}
+{"id": "Q17", "query": "embedding multibahasa MiniLM", "topic": "Semantic Retrieval"}
+{"id": "Q18", "query": "two-stage retrieval reranking top-K kandidat", "topic": "Reranking"}
+{"id": "Q19", "query": "min-max normalization fusion skor BM25 dan semantik", "topic": "Reranking"}
+{"id": "Q20", "query": "hybrid retrieval sparse dense", "topic": "Reranking"}
+{"id": "Q21", "query": "retrieval augmented generation untuk tanya jawab", "topic": "RAG dan Chatbot"}
+{"id": "Q22", "query": "sitasi sumber pada jawaban chatbot dokumen", "topic": "RAG dan Chatbot"}
+{"id": "Q23", "query": "mengurangi halusinasi model bahasa dengan grounding", "topic": "RAG dan Chatbot"}
+{"id": "Q24", "query": "mean average precision untuk evaluasi IR", "topic": "Evaluasi IR"}
+{"id": "Q25", "query": "normalized discounted cumulative gain nDCG@10", "topic": "Evaluasi IR"}
+{"id": "Q26", "query": "mean reciprocal rank dan presisi recall", "topic": "Evaluasi IR"}
+{"id": "Q27", "query": "pos tagging untuk bahasa Indonesia", "topic": "Natural Language Processing"}
+{"id": "Q28", "query": "named entity recognition teks berita", "topic": "Natural Language Processing"}
+{"id": "Q29", "query": "analisis sentimen opini pengguna", "topic": "Natural Language Processing"}
+{"id": "Q30", "query": "fine-tuning model transformer untuk domain spesifik", "topic": "Machine Learning"}
+{"id": "Q31", "query": "hyperparameter tuning dan cross-validation", "topic": "Machine Learning"}
+{"id": "Q32", "query": "regularization dropout mencegah overfitting", "topic": "Machine Learning"}

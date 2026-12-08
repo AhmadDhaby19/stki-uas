@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: stki-uas-retrieval
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
+    numInstances: 1

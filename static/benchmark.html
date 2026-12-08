@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark · Two-Stage Retrieval</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/ui.css?v=7" />
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap site-head-in">
+      <a class="wordmark" href="/">Two-Stage Retrieval</a>
+      <nav class="nav" aria-label="Halaman">
+        <a href="/">Pencarian</a>
+        <a href="/qrels">Nilai relevansi</a>
+        <a href="/benchmark" aria-current="page">Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>Benchmark</h1>
+      <p class="dek">
+        Menjalankan seluruh kueri di <b>data/queries.jsonl</b> untuk BM25 dan dua tahap pada
+        beberapa nilai K. Metrik: MAP, MRR, nDCG@10, Recall@10, P@10, latensi, dan P95.
+        Relevansi memakai qrels manusia bila sudah terisi, jika belum jatuh ke kecocokan topik.
+      </p>
+    </div>
+
+    <section aria-labelledby="param-h">
+      <h2 class="sr-only" id="param-h">Parameter benchmark</h2>
+
+      <div class="params">
+        <div class="field">
+          <label class="lab" for="ks"><span>Nilai K kandidat</span></label>
+          <select id="ks" class="select">
+            <option value="10,20,50" selected>10, 20, 50</option>
+            <option value="10,50">10, 50</option>
+            <option value="20">20</option>
+            <option value="10,20,50,100">10, 20, 50, 100</option>
+          </select>
+          <p class="help">Setiap K menjadi satu baris skenario dua tahap.</p>
+        </div>
+        <div class="field">
+          <label class="lab" for="alpha"><span>Bobot semantik α</span><span class="val" id="a-val">0.5</span></label>
+          <input id="alpha" type="range" min="0" max="1" step="0.1" value="0.5" />
+          <p class="help">Berlaku untuk semua skenario dua tahap.</p>
+        </div>
+        <div class="field">
+          <label class="check" for="stem"><input id="stem" type="checkbox" /> Stemming Sastrawi</label>
+          <p class="help">Tokenisasi BM25 memakai stemmer Sastrawi.</p>
+        </div>
+      </div>
+
+      <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn accent" type="button" id="run">Jalankan benchmark</button>
+        <button class="btn ghost" type="button" id="csv" disabled>Unduh CSV</button>
+        <p id="status" role="status" style="margin:0;align-self:center;font-size:13px;color:var(--muted)"></p>
+      </div>
+    </section>
+
+    <section id="out" aria-label="Hasil benchmark" style="margin-top:26px">
+      <div class="state">
+        <h2>Belum dijalankan</h2>
+        <p>Atur K dan α, lalu jalankan benchmark. Proses ini mengulang pencarian untuk setiap kueri, jadi butuh beberapa detik sampai beberapa menit tergantung jumlah K.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>
+        Angka dari halaman ini dihitung ulang di server setiap kali tombol dijalankan.
+        Untuk qrels manusia, isi dulu <a href="/qrels">halaman nilai relevansi</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let last = null;
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    function stateBox(title, text, retry) {
+      return '<div class="state"><h2>' + esc(title) + "</h2><p>" + esc(text) + "</p>" +
+        (retry ? '<div class="actions"><button class="btn" type="button" id="retry">Coba lagi</button></div>' : "") +
+        "</div>";
+    }
+
+    function errorBox(text) {
+      $("out").innerHTML = '<div class="state error"><h2>Benchmark gagal</h2><p>' + esc(text) + "</p>" +
+        '<div class="actions"><button class="btn" type="button" id="retry">Coba lagi</button></div></div>';
+      $("retry").addEventListener("click", run);
+    }
+
+    $("alpha").addEventListener("input", () => { $("a-val").textContent = $("alpha").value; });
+
+    async function run() {
+      $("run").disabled = true;
+      $("csv").disabled = true;
+      $("status").textContent = "Menghitung...";
+      $("out").innerHTML = '<div class="state"><h2>Menghitung metrik</h2>' +
+        '<div class="loading" style="margin-top:12px"><span>Menjalankan kueri untuk setiap skenario</span><span class="track"></span></div></div>';
+
+      try {
+        const kvals = $("ks").value.split(",").map((x) => parseInt(x, 10));
+        const r = await fetch("/api/benchmark", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            k_values: kvals,
+            alpha: parseFloat($("alpha").value),
+            stem: $("stem").checked,
+            use_qrels: true,
+          }),
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Permintaan ditolak server");
+
+        last = d;
+        $("csv").disabled = false;
+
+        let h = '<div class="panel"><div class="panel-head"><h2>Ringkasan</h2>' +
+          '<span class="note">α = ' + esc(String(d.alpha)) + " · stemming " + (d.stem ? "aktif" : "tidak") +
+          " · relevansi: " + esc(d.relevance) + "</span></div>" +
+          '<div class="panel-body" style="padding:0"><div class="table-wrap" style="border:0">' +
+          '<table class="data"><thead><tr>' +
+          "<th>Metode</th><th class=\"num\">MAP</th><th class=\"num\">MRR</th><th class=\"num\">nDCG@10</th>" +
+          '<th class="num">R@10</th><th class="num">P@10</th><th class="num">Latensi (ms)</th><th class="num">P95 (ms)</th>' +
+          "</tr></thead><tbody>";
+
+        for (const s of d.summary) {
+          h += "<tr><td>" + esc(s.method) + '</td><td class="num">' + s.map.toFixed(4) + '</td><td class="num">' +
+            s.mrr.toFixed(4) + '</td><td class="num">' + s.ndcg10.toFixed(4) + '</td><td class="num">' +
+            s.recall10.toFixed(4) + '</td><td class="num">' + s.precision10.toFixed(4) + '</td><td class="num">' +
+            s.avg_latency_ms.toFixed(1) + '</td><td class="num">' + s.p95_latency_ms.toFixed(1) + "</td></tr>";
+        }
+
+        h += "</tbody></table></div></div></div>";
+        h += '<p style="margin:10px 0 0;font-size:12px;color:var(--muted)">' +
+          "Jumlah kueri yang punya dokumen relevan: " + (d.summary[0] ? d.summary[0].n : 0) +
+          ". Metrik dihitung hanya dari kueri tersebut.</p>";
+        $("out").innerHTML = h;
+        $("status").textContent = "Selesai";
+      } catch (e) {
+        $("status").textContent = "";
+        errorBox(e.message);
+      } finally {
+        $("run").disabled = false;
+      }
+    }
+
+    $("csv").addEventListener("click", () => {
+      if (!last) return;
+      const rows = [["method", "map", "mrr", "ndcg10", "recall10", "precision10", "avg_latency_ms", "p95_latency_ms"]];
+      for (const s of last.summary) {
+        rows.push([s.method, s.map, s.mrr, s.ndcg10, s.recall10, s.precision10, s.avg_latency_ms, s.p95_latency_ms]);
+      }
+      const csv = rows.map((r) => r.join(",")).join("\r\n");
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "benchmark_" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    $("run").addEventListener("click", run);
+  </script>
+</body>
+</html>

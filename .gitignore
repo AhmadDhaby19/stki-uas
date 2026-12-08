@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+*.bak
+.DS_Store
+.pytest_cache/
+# artefak kerja qrels (regenerable via /api/qrels/pool)
+qrels_work/

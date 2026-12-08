@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nilai relevansi · Two-Stage Retrieval</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/ui.css?v=7" />
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap site-head-in">
+      <a class="wordmark" href="/">Two-Stage Retrieval</a>
+      <nav class="nav" aria-label="Halaman">
+        <a href="/">Pencarian</a>
+        <a href="/qrels" aria-current="page">Nilai relevansi</a>
+        <a href="/benchmark">Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>Nilai relevansi</h1>
+      <p class="dek">
+        Beri nilai setiap kandidat: <b>0</b> tidak relevan, <b>1</b> relevan sebagian,
+        <b>2</b> sangat relevan. Kandidat adalah gabungan top-10 BM25 dan top-10 dense
+        (pooling TREC), jadi penilaian tidak bias ke satu metode.
+      </p>
+    </div>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="qlist-h">
+        <div class="panel-head">
+          <h2 id="qlist-h">Daftar kueri</h2>
+          <span class="note" id="progress" role="status">memuat...</span>
+        </div>
+        <div id="qlist" class="qlist"></div>
+        <div class="panel-body" style="border-top:1px solid var(--rule)">
+          <button class="btn ghost" type="button" id="export-btn" style="width:100%">Unduh qrels.csv</button>
+          <p class="help" style="margin:8px 0 0">Penilaian disimpan per kueri ke <b>data/qrels.json</b>.</p>
+          <p class="help" id="export-note" role="status" style="margin:6px 0 0"></p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="cand-h">
+        <div class="panel-head">
+          <h2 id="cand-h">Kandidat</h2>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="note" id="save-note" role="status"></span>
+            <button class="btn accent" type="button" id="save-btn" disabled>Simpan penilaian</button>
+          </div>
+        </div>
+        <div class="panel-body" id="cand">
+          <p class="help" id="cand-note">Pilih kueri di kiri untuk mulai menilai.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>
+        Setelah penilaian cukup, jalankan ulang <b>experiments/run_eval.py</b> atau halaman
+        <a href="/benchmark">benchmark</a>. Metrik akan memakai qrels manusia, bukan kecocokan topik.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/qrels.js?v=3"></script>
+</body>
+</html>

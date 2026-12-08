@@ -1,0 +1,40 @@
+{"id": "Q01", "query": "rekomendasi analis saham terbaru", "topic": "Analyst Update"}
+{"id": "Q02", "query": "target harga dari analis sekuritas", "topic": "Analyst Update"}
+{"id": "Q03", "query": "kebijakan suku bunga bank sentral The Fed", "topic": "Fed | Central Banks"}
+{"id": "Q04", "query": "keputusan FOMC terkait inflasi", "topic": "Fed | Central Banks"}
+{"id": "Q05", "query": "peluncuran produk terbaru perusahaan", "topic": "Company | Product News"}
+{"id": "Q06", "query": "pengumuman bisnis emiten besar", "topic": "Company | Product News"}
+{"id": "Q07", "query": "obligasi korporasi dan surat utang negara", "topic": "Treasuries | Corporate Debt"}
+{"id": "Q08", "query": "yield treasury obligasi pemerintahan", "topic": "Treasuries | Corporate Debt"}
+{"id": "Q09", "query": "pembagian dividen emiten saham", "topic": "Dividend"}
+{"id": "Q10", "query": "dividen interim dan dividen tahunan", "topic": "Dividend"}
+{"id": "Q11", "query": "laba bersih kuartalan perusahaan", "topic": "Earnings"}
+{"id": "Q12", "query": "laporan kinerja pendapatan emiten", "topic": "Earnings"}
+{"id": "Q13", "query": "harga minyak dunia dan energi", "topic": "Energy | Oil"}
+{"id": "Q14", "query": "komoditas minyak mentah OPEC", "topic": "Energy | Oil"}
+{"id": "Q15", "query": "kinerja bank dan lembaga keuangan", "topic": "Financials"}
+{"id": "Q16", "query": "laporan keuangan sektor perbankan", "topic": "Financials"}
+{"id": "Q17", "query": "nilai tukar rupiah terhadap dolar", "topic": "Currencies"}
+{"id": "Q18", "query": "pergerakan kurs mata uang asing", "topic": "Currencies"}
+{"id": "Q19", "query": "opini umum berita pasar saham", "topic": "General News | Opinion"}
+{"id": "Q20", "query": "berita umum ekonomi dan pasar", "topic": "General News | Opinion"}
+{"id": "Q21", "query": "harga emas dan logam mulia", "topic": "Gold | Metals | Materials"}
+{"id": "Q22", "query": "komoditas tembaga dan nikel", "topic": "Gold | Metals | Materials"}
+{"id": "Q23", "query": "penawaran saham perdana emiten baru", "topic": "IPO"}
+{"id": "Q24", "query": "bursa efek go public listing perdana", "topic": "IPO"}
+{"id": "Q25", "query": "regulasi dan aturan pasar modal", "topic": "Legal | Regulation"}
+{"id": "Q26", "query": "undang-undang serta sanksi hukum emiten", "topic": "Legal | Regulation"}
+{"id": "Q27", "query": "akuisisi dan merger perusahaan", "topic": "M&A | Investments"}
+{"id": "Q28", "query": "investasi strategis lintas sektor", "topic": "M&A | Investments"}
+{"id": "Q29", "query": "pertumbuhan ekonomi makro inflasi PDB", "topic": "Macro"}
+{"id": "Q30", "query": "indikator ekonomi makro indonesia", "topic": "Macro"}
+{"id": "Q31", "query": "pergerakan indeks harga saham gabungan IHSG", "topic": "Markets"}
+{"id": "Q32", "query": "sentimen pasar saham hari ini", "topic": "Markets"}
+{"id": "Q33", "query": "kebijakan politik pemerintah ekonomi", "topic": "Politics"}
+{"id": "Q34", "query": "pemilu dan kebijakan publik terkait bisnis", "topic": "Politics"}
+{"id": "Q35", "query": "pergantian direksi dan manajemen emiten", "topic": "Personnel Change"}
+{"id": "Q36", "query": "pengangkatan CEO baru perusahaan", "topic": "Personnel Change"}
+{"id": "Q37", "query": "ulasan pergerakan saham tertentu", "topic": "Stock Commentary"}
+{"id": "Q38", "query": "analisis saham rekomendasi beli jual", "topic": "Stock Commentary"}
+{"id": "Q39", "query": "lonjakan dan penurunan harga saham", "topic": "Stock Movement"}
+{"id": "Q40", "query": "saham paling aktif diperdagangkan", "topic": "Stock Movement"}
