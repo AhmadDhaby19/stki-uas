@@ -8,6 +8,16 @@ Tahap 2: bi-encoder multilingual (`paraphrase-multilingual-MiniLM-L12-v2`,
 CPU) menghitung cosine query↔kandidat, lalu digabung dengan skor BM25
 ternormalisasi (min-max, dicampur lewat parameter `alpha`).
 
+## Demo Live
+
+**URL:** https://stki-uas-retrieval-production.up.railway.app/
+
+Endpoint:
+- UI pencarian: `/`
+- Health check: `/api/health`
+- Evaluasi riset: `/api/eval/research`
+- Penilaian relevansi: `/qrels`
+
 ## Menjalankan
 
 ```bash
