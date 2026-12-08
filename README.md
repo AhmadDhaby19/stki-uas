@@ -1,3 +1,14 @@
+---
+title: Two-Stage Retrieval — BM25 + MiniLM Semantic Reranking
+emoji: 🔎
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: true
+license: mit
+---
+
 # Two-Stage Retrieval — Mesin Pencari Berita Finansial Bahasa Indonesia
 
 Implementasi ringan **Lightweight Two-Stage Retrieval untuk Pencarian Berita
